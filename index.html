@@ -444,12 +444,12 @@ function cardLink(data){
 }
 Object.assign(zh,{brand:'西瓜公主',heading:'新年快樂',from:'來自',skip:'略過動畫',make:'寫賀卡',share:'分享賀卡',forward:name=>'西瓜公主替'+name+'送來一封新年賀信。先點紅信封，再點大西瓜打開音樂賀卡！',label:'西瓜公主的新年來信',delivery:'西瓜公主來送信了！'});
 Object.assign(en,{brand:'Princess Watermelon',heading:'Happy New Year!',from:'From',skip:'Skip animation',make:'Write yours',share:'Share card',forward:name=>'Princess Watermelon has a New Year letter for you from '+name+'. Tap the red envelope, then the watermelon to open your musical letter!',label:'A New Year Letter',delivery:'Your letter is on its way!'});
-Object.assign(zh,{open:'輕點紅信封',tap:'輕點紅信封，讓西瓜公主起飛',melon:'輕點大西瓜',wish:'願你新的一年，常有好友相伴，\n一起分西瓜，也一起分享快樂。'});
-Object.assign(en,{open:'Tap the red envelope',tap:'Tap the red envelope to start the flight',melon:'Tap the watermelon',wish:'May 2027 bring you good friends, sweet surprises, and plenty of reasons to laugh.'});
+Object.assign(zh,{open:'輕點紅信封',tap:'輕點紅信封，讓西瓜公主起飛',melon:'輕點大西瓜',wish:'萬象更新，共啟新元。\n願君新歲安康，萬事順遂。'});
+Object.assign(en,{open:'Tap the red envelope',tap:'Tap the red envelope to start the flight',melon:'Tap the watermelon',wish:'Together, let us usher in a bright new era.\nMay 2027 bring you peace, good health, and prosperity.'});
 function cue(){
  const e=data.lang==='en', air=stage==='air';
- $('word1').textContent=air?(e?'I saved you':'最甜的那一片'):(e?'A New Year':'新年');
- $('word2').textContent=air?(e?'the sweetest slice!':'留給你！'):(e?'Letter':'來信');
+ $('word1').textContent=air?(e?'A bright new':'萬象更新'):(e?'A New Year':'新年');
+ $('word2').textContent=air?(e?'era awaits!':'共啟新元！'):(e?'Letter':'來信');
  $('cue').textContent=air?locale.melon:locale.open;
  $('cueIcon').setAttribute('href',air?'#hand':'#envelope');
  $('fruit').setAttribute('aria-label',locale.melon);
