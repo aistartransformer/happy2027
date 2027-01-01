@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#063e42">
-<title>新年來信 · A New Year Letter · 2027</title>
+<title>A New Year Letter · 2027</title>
 <meta name="description" content="一封新年音樂賀信。Open a musical New Year letter.">
 <meta property="og:title" content="A New Year Letter · 2027 · 新年來信">
 <meta property="og:description" content="Tap the red envelope for a musical surprise. 輕點紅信封，聽聽新年的祝福。">
@@ -39,8 +39,8 @@ header{position:absolute;left:max(var(--side),env(safe-area-inset-left));right:m
 .insignia svg{width:clamp(40px,3.7vw,57px);height:var(--tool);filter:drop-shadow(0 1px 3px #052b3f44);transform:rotate(-10deg)}
 .tools{pointer-events:auto}
 .leftTop{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-#createTop{pointer-events:auto;display:flex;align-items:center;gap:.45em;min-height:42px;padding:.55em 1.15em;border-radius:10rem;color:var(--cream);font:600 clamp(.95rem,1.6vw,1.08rem)/1.15 var(--text);letter-spacing:.06em;cursor:pointer}
-#createTop .icon{width:1.05em;height:1.05em}
+#createTop{pointer-events:auto;display:inline-flex;align-items:center;gap:.4em;width:fit-content;min-height:34px;padding:.42em .95em;border-radius:10rem;color:var(--cream);font:600 .88rem/1.15 var(--text);letter-spacing:.04em;cursor:pointer;opacity:.92}
+#createTop .icon{width:.95em;height:.95em}
 .round{width:var(--tool);height:var(--tool);border-radius:50%;flex:none}
 .glass{background:#013e47ab;border:1px solid #fae7b487;box-shadow:inset 0 1px 4px #fff6d913,0 1px 8px #1b22392b;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #language{font:400 1rem Georgia,serif;letter-spacing:.035em}
@@ -139,6 +139,9 @@ header{position:absolute;left:max(var(--side),env(safe-area-inset-left));right:m
 .flap:after{content:'';position:absolute;inset:2.5% 6% 11%;background:#fbd26f;clip-path:polygon(0 0,50% 61%,100% 0,100% 1%,50% 62%,0 1%)}
 .seal{position:absolute;z-index:2;left:50%;top:56%;translate:-50% -50%;display:grid;place-items:center;width:20%;aspect-ratio:1;border-radius:50%;background:linear-gradient(155deg,#fff2a7,#ffa721 71%);border:3px solid #ffda7b;box-shadow:inset 0 0 0 4px #db771e,0 6px 6px #59160266}
 .seal svg{width:52%;height:52%;fill:#ffe685;stroke:#dc7417;stroke-width:1.6}
+.sliceArt{width:100%;height:100%;display:block}
+#card.unseal .sliceArt{animation:slicePop .65s var(--ease)}
+@keyframes slicePop{0%{transform:scale(1)}45%{transform:scale(1.07) rotate(-1.5deg)}100%{transform:scale(1)}}
 #card.unseal .seal{transform:scale(1.5);opacity:0;transition:transform .45s,opacity .35s}
 #card.unseal .flap{transform:rotateX(178deg);transition:transform .57s ease-in-out,z-index 0s .3s;z-index:0}
 #card.unseal .inside{z-index:1;transform:translateY(-32%);transition:transform .6s .48s,z-index 0s .5s}
@@ -331,8 +334,39 @@ textarea{resize:vertical;min-height:82px;max-height:205px}
 </div>
 <button id="skip" type="button" data-i="skip" hidden>略過動畫</button>
 <div id="mail" class="mail" aria-hidden="true">
-<div class="back"></div><div class="inside"><svg><use href="#crown"/></svg></div><div class="flap"></div><div class="pocket"></div><div class="front"></div>
-<span class="seal"><svg viewBox="0 0 24 24"><path d="M12 21C1 14 1 9 3 6Q7 1 12 6Q17 1 21 6C23 9 23 14 12 21Z"/></svg></span>
+<svg class="sliceArt" viewBox="0 0 520 360" role="img" aria-label="Watermelon slice">
+<defs>
+<radialGradient id="flesh" cx="50%" cy="18%" r="95%">
+<stop offset="0%" stop-color="#ff8fa3"/><stop offset="45%" stop-color="#fb5e7e"/><stop offset="100%" stop-color="#e63a5f"/>
+</radialGradient>
+<linearGradient id="rind" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#1d9e6b"/><stop offset="100%" stop-color="#0b6e46"/>
+</linearGradient>
+</defs>
+<path d="M35 78 Q260 118 485 78 Q470 300 260 338 Q50 300 35 78Z" fill="url(#rind)"/>
+<path d="M55 92 Q260 128 465 92 Q452 282 260 316 Q68 282 55 92Z" fill="#dff5c8"/>
+<path d="M72 102 Q260 136 448 102 Q436 268 260 300 Q84 268 72 102Z" fill="url(#flesh)"/>
+<path d="M105 122 Q260 150 415 122 Q405 240 260 272 Q115 240 105 122Z" fill="#ffffff" opacity=".14"/>
+<g fill="#3a2430">
+<ellipse cx="160" cy="165" rx="7" ry="11" transform="rotate(-18 160 165)"/>
+<ellipse cx="225" cy="150" rx="7" ry="11" transform="rotate(-6 225 150)"/>
+<ellipse cx="295" cy="150" rx="7" ry="11" transform="rotate(6 295 150)"/>
+<ellipse cx="360" cy="165" rx="7" ry="11" transform="rotate(18 360 165)"/>
+<ellipse cx="190" cy="215" rx="7" ry="11" transform="rotate(-12 190 215)"/>
+<ellipse cx="260" cy="205" rx="7" ry="11"/>
+<ellipse cx="330" cy="215" rx="7" ry="11" transform="rotate(12 330 215)"/>
+<ellipse cx="260" cy="255" rx="6" ry="10"/>
+</g>
+<g fill="#fff3b0">
+<path d="M88 42 l4.5 13 13 4.5 -13 4.5 -4.5 13 -4.5 -13 -13 -4.5 13 -4.5Z"/>
+<path d="M432 30 l3.6 10.5 10.5 3.6 -10.5 3.6 -3.6 10.5 -3.6 -10.5 -10.5 -3.6 10.5 -3.6Z"/>
+<path d="M468 128 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3 -8.6 -8.6 -3 8.6 -3Z"/>
+<circle cx="130" cy="66" r="4"/><circle cx="398" cy="74" r="3.4"/>
+</g>
+<path d="M228 232 Q260 252 292 232" fill="none" stroke="#8e2440" stroke-width="7" stroke-linecap="round"/>
+<circle cx="205" cy="228" r="13" fill="#ffb3c2" opacity=".75"/>
+<circle cx="315" cy="228" r="13" fill="#ffb3c2" opacity=".75"/>
+</svg>
 </div>
 <div id="greeting" inert aria-hidden="true">
 <article class="paper" id="paper">
@@ -439,18 +473,18 @@ function readLink(){
   return {
     sender:cleanName(params.get('from')) || 'Joanne',
     note:cleanWish(params.get('wish')),
-    lang:params.get('lang')==='en'?'en':'zh',
+    lang:params.get('lang')==='zh'?'zh':'en',
   };
 }
 function cardLink(data){
   const url = new URL(location.href.split(/[?#]/)[0]);
-  if(data.sender!=='Joanne') url.searchParams.set('from',data.sender);
-  if(data.lang==='en') url.searchParams.set('lang','en');
+  url.searchParams.set('from',data.sender);
+  url.searchParams.set('lang',data.lang);
   if(data.note) url.searchParams.set('wish',data.note);
   if(location.protocol==='file:') { url.hash=url.searchParams.toString();url.search=''; } return url.href;
 }
-Object.assign(zh,{brand:'新年來信',heading:'新年快樂',from:'來自',skip:'略過動畫',make:'換上你的名字',share:'分享賀卡',forward:name=>'來自'+name+'的新年賀信。先點紅信封，再點大西瓜打開音樂賀卡！',label:'新年來信',delivery:'新年賀信來了！'});
-Object.assign(en,{brand:'A New Year Letter',heading:'Happy New Year!',from:'From',skip:'Skip animation',make:'Put your name',share:'Share card',forward:name=>'A New Year letter for you from '+name+'. Tap the red envelope, then the watermelon to open your musical letter!',label:'A New Year Letter',delivery:'Your letter is on its way!'});
+Object.assign(zh,{brand:'新年來信',heading:'新年快樂',from:'來自',skip:'略過動畫',make:'換上你的名字',share:'分享賀卡',forward:name=>'來自'+name+'的新年賀信。先點紅信封，再點大西瓜打開音樂賀卡！',label:'新年來信',delivery:'最甜的那一片，送給你！'});
+Object.assign(en,{brand:'A New Year Letter',heading:'Happy New Year!',from:'From',skip:'Skip animation',make:'Put your name',share:'Share card',forward:name=>'A New Year letter for you from '+name+'. Tap the red envelope, then the watermelon to open your musical letter!',label:'A New Year Letter',delivery:'The sweetest slice is yours!'});
 Object.assign(zh,{open:'輕點紅信封',tap:'輕點紅信封，開啟新年旅程',melon:'輕點大西瓜',wish:'萬象更新，共啟新元。\n願君新歲安康，萬事順遂。'});
 Object.assign(en,{open:'Tap the red envelope',tap:'Tap the red envelope to start the flight',melon:'Tap the watermelon',wish:'Together, let us usher in a bright new era.\nMay 2027 bring you peace, good health, and prosperity.'});
 function cue(){
