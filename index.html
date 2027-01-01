@@ -271,7 +271,7 @@ textarea{resize:vertical;min-height:82px;max-height:205px}
 .themePick input{accent-color:#b91f31;width:1.05em;height:1.05em}
 
 
-#starShine{display:none;position:absolute;left:62%;top:36%;width:clamp(90px,17vmin,170px);aspect-ratio:1;translate:-50% -50%;z-index:4;pointer-events:auto;background:none;border:0;cursor:pointer;padding:0}
+#starShine{display:none;position:absolute;left:78%;top:34%;width:clamp(90px,17vmin,170px);aspect-ratio:1;translate:-50% -50%;z-index:4;pointer-events:auto;background:none;border:0;cursor:pointer;padding:0}
 #card[data-theme=star][data-stage=cover] #starShine{display:block;animation:starShine 1.5s ease-in-out infinite}
 #starShine svg{width:100%;height:100%;filter:drop-shadow(0 0 18px #ffd968) drop-shadow(0 0 46px #ffb52e)}
 @keyframes starShine{0%,100%{scale:.82;opacity:.55;rotate:0deg}50%{scale:1.12;opacity:1;rotate:8deg}}
@@ -301,6 +301,9 @@ textarea{resize:vertical;min-height:82px;max-height:205px}
 #card[data-theme=star] #heroFrame{pointer-events:none}
 #globeTap{z-index:60;pointer-events:auto}
 #starShine{z-index:31}
+#card[data-theme=star] .flesh1{stop-color:#ffe98a}
+#card[data-theme=star] .flesh2{stop-color:#ffd23e}
+#card[data-theme=star] .flesh3{stop-color:#f5a623}
 </style>
 </head>
 <body>
@@ -425,7 +428,7 @@ textarea{resize:vertical;min-height:82px;max-height:205px}
 <svg class="sliceArt" viewBox="0 0 520 360" role="img" aria-label="Watermelon slice">
 <defs>
 <radialGradient id="flesh" cx="50%" cy="16%" r="98%">
-<stop offset="0%" stop-color="#ff7d9c"/><stop offset="48%" stop-color="#f43f6e"/><stop offset="100%" stop-color="#d81b4c"/>
+<stop class="flesh1" offset="0%" stop-color="#ff7d9c"/><stop class="flesh2" offset="48%" stop-color="#f43f6e"/><stop class="flesh3" offset="100%" stop-color="#d81b4c"/>
 </radialGradient>
 <linearGradient id="rind" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0%" stop-color="#22a870"/><stop offset="100%" stop-color="#0b6e46"/>
