@@ -271,7 +271,7 @@ textarea{resize:vertical;min-height:82px;max-height:205px}
 .themePick input{accent-color:#b91f31;width:1.05em;height:1.05em}
 
 
-#starShine{display:none;position:absolute;left:67.5%;top:43.5%;width:clamp(90px,17vmin,170px);aspect-ratio:1;translate:-50% -50%;z-index:4;pointer-events:auto;background:none;border:0;cursor:pointer;padding:0}
+#starShine{display:none;position:absolute;left:67.5%;top:37.5%;width:clamp(90px,17vmin,170px);aspect-ratio:1;translate:-50% -50%;z-index:4;pointer-events:auto;background:none;border:0;cursor:pointer;padding:0}
 #card[data-theme=star][data-stage=cover] #starShine{display:block;animation:starShine 1.5s ease-in-out infinite}
 #starShine svg{width:100%;height:100%;filter:drop-shadow(0 0 18px #ffd968) drop-shadow(0 0 46px #ffb52e)}
 @keyframes starShine{0%,100%{scale:.82;opacity:.55;rotate:0deg}50%{scale:1.12;opacity:1;rotate:8deg}}
@@ -571,13 +571,13 @@ function cardLink(data){
 }
 Object.assign(zh,{brand:'新年來信',heading:'新年快樂',from:'來自',skip:'略過動畫',make:'換上你的名字',share:'分享賀卡',forward:name=>'來自'+name+'的新年賀信。先點金信封，再點大西瓜打開音樂賀卡！',label:'新年來信',delivery:'最甜的那一片，送給你！',styleLabel:'選擇版本',fairy:'仙女版',star:'星願版',openStar:'輕點星星',forwardStar:name=>'來自'+name+'的新年賀信。先點星星，再點大西瓜打開音樂賀卡！'});
 Object.assign(en,{brand:'A New Year Letter',heading:'Happy New Year!',from:'From',skip:'Skip animation',make:'Put your name',share:'Share card',forward:name=>'A New Year letter for you from '+name+'. Tap the golden envelope, then the watermelon to open your musical letter!',label:'A New Year Letter',delivery:'The sweetest slice is yours!',styleLabel:'Choose a style',fairy:'Fairy Lady',star:'Star Wish',openStar:'Tap the star',forwardStar:name=>'A New Year letter for you from '+name+'. Tap the star, then the watermelon to open your musical letter!'});
-Object.assign(zh,{open:'輕點金信封',tap:'輕點金信封，開啟新年旅程',melon:'輕點大西瓜',wish:'萬象更新，共啟新元。\n願君新歲安康，萬事順遂。'});
-Object.assign(en,{open:'Tap the golden envelope',tap:'Tap the golden envelope to start the flight',melon:'Tap the watermelon',wish:'Together, let us usher in a bright new era.\nMay 2027 bring you peace, good health, and prosperity.'});
+Object.assign(zh,{open:'輕點金信封',tap:'輕點金信封，開啟新年旅程',melon:'輕點大西瓜',melonStar:'輕點西瓜水晶球',wish:'萬象更新，共啟新元。\n願君新歲安康，萬事順遂。'});
+Object.assign(en,{open:'Tap the golden envelope',tap:'Tap the golden envelope to start the flight',melon:'Tap the watermelon',melonStar:'Tap the crystal watermelon',wish:'Together, let us usher in a bright new era.\nMay 2027 bring you peace, good health, and prosperity.'});
 function cue(){
  const e=data.lang==='en', air=stage==='air';
  $('word1').textContent=air?(e?'I saved you':'最甜的那一片'):(e?'A New Year':'新年');
  $('word2').textContent=air?(e?'the sweetest slice!':'留給你！'):(e?'Letter':'來信');
- $('cue').textContent=air?locale.melon:(data.theme==='star'?locale.openStar:locale.open);
+ $('cue').textContent=air?(data.theme==='star'?locale.melonStar:locale.melon):(data.theme==='star'?locale.openStar:locale.open);
  $('cueIcon').setAttribute('href',air?'#hand':(data.theme==='star'?'#starIcon':'#envelope'));
  $('fruit').setAttribute('aria-label',locale.melon);
 }
